@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Partner Kit — Build Your Own Automated Job-Search Agent Flow</title>
+  <meta name="description" content="Open-source 5-layer blueprint and zero-dependency Python CLI skeleton for building an automated job-search agent flow." />
+  <style>
+    :root {
+      --bg: #0b0e14; --surface: #131823; --surface-2: #1a2130; --border: #263147;
+      --text: #eef2f9; --muted: #94a3b8; --accent: #5b9bff; --green: #34d399;
+      --amber: #fbbf24; --purple: #a78bfa; --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "PingFang SC", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 80px; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .nav-right { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+    .btn-lang {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 11px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .btn-lang:hover { border-color: var(--accent); }
+    .hero {
+      background: linear-gradient(145deg, #121826, #0e131e); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px 28px; margin-bottom: 28px;
+    }
+    .hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 750; letter-spacing: -0.03em; line-height: 1.2; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 720px; margin-top: 12px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn-primary {
+      background: var(--accent); color: #07101f; font-weight: 650; font-size: 13px;
+      padding: 9px 16px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-secondary {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 10px;
+    }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 22px; }
+    .section h2 { font-size: 18px; font-weight: 680; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .section .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .arch-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    @media (max-width: 820px) { .arch-grid { grid-template-columns: 1fr; } }
+    .layer-btn {
+      width: 100%; text-align: left; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 12px; padding: 14px 16px; cursor: pointer; margin-bottom: 10px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .layer-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .layer-btn.active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(91,155,255,.35); }
+    .layer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    .detail-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .code-box {
+      position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+      overflow-x: auto; color: #dbeafe;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--muted); font-size: 11px; padding: 4px 9px; border-radius: 6px; cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+    .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .cards3 { grid-template-columns: 1fr; } }
+    .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .card h3 { font-size: 14px; font-weight: 650; margin-bottom: 6px; }
+    .card p { font-size: 12.5px; color: var(--muted); }
+    .loop-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .loop-bar { grid-template-columns: repeat(2, 1fr); } }
+    .step-btn {
+      text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 12px;
+    }
+    .step-btn.active { background: var(--accent); color: #07101f; border-color: var(--accent); font-weight: 650; }
+    .cadence-bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; padding-top: 12px; }
+    .cadence-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .cadence-bar { width: 100%; max-width: 28px; border-radius: 5px 5px 2px 2px; background: var(--accent); min-height: 4px; }
+    .cadence-lbl { font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 36px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><span class="dot"></span> Job Partner Kit</div>
+    <div class="nav-right">
+      <a href="https://github.com/LeiZiKang/job-partner-kit" target="_blank">GitHub</a>
+      <a href="https://github.com/LeiZiKang/job-partner-kit/blob/main/CHANGELOG.md" target="_blank">Changelog</a>
+      <button class="btn-lang" id="langToggle" onclick="toggleLang()">中文</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1 id="heroTitle"></h1>
+    <p id="heroDesc"></p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://github.com/LeiZiKang/job-partner-kit" target="_blank" id="ctaGithub"></a>
+      <a class="btn-secondary" href="#quickstart" id="ctaStart"></a>
+    </div>
+  </section>
+
+  <!-- Interactive 5-Layer Architecture -->
+  <section class="section">
+    <h2 id="archHeading"></h2>
+    <div class="sub" id="archSub"></div>
+    <div class="arch-grid">
+      <div id="layerList"></div>
+      <div class="detail-card" id="layerDetail"></div>
+    </div>
+  </section>
+
+  <!-- Interactive 5-Step Runtime Loop -->
+  <section class="section">
+    <h2 id="loopHeading"></h2>
+    <div class="sub" id="loopSub"></div>
+    <div class="loop-bar" id="loopBar"></div>
+    <div class="detail-card" id="loopDetail"></div>
+  </section>
+
+  <!-- Companion Tools -->
+  <section class="section">
+    <h2 id="ecoHeading"></h2>
+    <div class="sub" id="ecoSub"></div>
+    <div class="cards3" id="ecoCards"></div>
+  </section>
+
+  <!-- Quick Start -->
+  <section class="section" id="quickstart">
+    <h2 id="qsHeading"></h2>
+    <div class="sub" id="qsSub"></div>
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyQuickStart()" id="copyBtn">Copy</button>
+      <pre id="qsCode">git clone https://github.com/LeiZiKang/job-partner-kit.git
+cd job-partner-kit
+./jp-cli init
+./jp-cli demo
+python3 -m http.server 8765 --bind 127.0.0.1 -d dashboard</pre>
+    </div>
+  </section>
+
+  <!-- Update Cadence & Changelog -->
+  <section class="section">
+    <h2 id="cadenceHeading"></h2>
+    <div class="sub" id="cadenceSub"></div>
+    <div id="cadenceChart" class="cadence-bars"></div>
+    <div id="releaseNotes" style="margin-top:16px;font-size:13px;color:var(--muted);"></div>
+  </section>
+
+  <footer>
+    MIT License · Built by <a href="https://github.com/LeiZiKang" target="_blank">Levi</a> · Hosted on GitHub Pages
+  </footer>
+</div>
+
+<script>
+let lang = 'en';
+let activeLayer = 'L1';
+let activeStep = 0;
+
+const COPY = {
+  en: {
+    toggle: '中文',
+    heroTitle: 'Build your own automated job-search Agent Flow.',
+    heroDesc: 'An open-source 5-layer blueprint and zero-dependency Python CLI skeleton: decoupled persona rules, deterministic 0–100 scoring, 3-table SQLite SSOT, mutex-locked multi-channel drivers, and a zero-backend local console.',
+    ctaGithub: 'View on GitHub',
+    ctaStart: 'Quick Start',
+    archHeading: '1. Five-Layer Minimal Architecture',
+    archSub: 'Click any layer to inspect its files, contract, and why it is separated.',
+    loopHeading: '2. The 5-Step Runtime Loop',
+    loopSub: 'No daemon server required — every run is an idempotent, auditable state transition.',
+    ecoHeading: '3. Companion Tools & Ecosystem',
+    ecoSub: 'Orchestrate specialized local tools instead of rebuilding everything inside prompts.',
+    qsHeading: '4. Quick Start (Zero Pip Dependencies)',
+    qsSub: 'Python 3.10+ standard library only. Works out of the box with fictional sample data.',
+    cadenceHeading: '5. Update Cadence & Releases',
+    cadenceSub: 'Synced directly from git log and CHANGELOG.md via scripts/update-changelog-chart.mjs.',
+    layers: {
+      L1: { badge: 'L1', color: '#34d399', name: 'Agent + Persona Brain', files: 'AGENTS.example.md · persona/character.json · blocklist.json', desc: 'Strategy and tone live in plain JSON/Markdown. Swap the persona to adapt the entire framework to any role, city, or seniority without touching Python.' },
+      L2: { badge: 'L2', color: '#5b9bff', name: 'Unified CLI Control Plane', files: 'jp-cli → jp/cli.py', desc: '15 JSON-first subcommands (init, demo, mail, inbox, check, score, add, stage, web-read, web-reply, log-reply, lock, pulse, board). Agents never improvise ad-hoc scripts.' },
+      L3: { badge: 'L3', color: '#fbbf24', name: 'Deterministic Scorer + SQLite SSOT', files: 'jp/scorer.py · jp/db.py · state/jp.db · state/lock.json', desc: 'Pure-rule 0–100 (S/A/B/C/D) scoring eliminates LLM drift. Three SQLite WAL tables (applications, interviews, events) provide instant dedup and auditability.' },
+      L4: { badge: 'L4', color: '#a78bfa', name: 'Pluggable Channel Drivers', files: 'jp/drivers/{web,mail,meeting,im}.py · jp/web/*.mjs', desc: 'Web-First browser bridge (stdin ARGS + JP_RESULT stdout), dual-email triage, MeetingRecorder Pro interview audio export, and iphone-mirror-use mobile fallback.' },
+      L5: { badge: 'L5', color: '#f472b6', name: 'Zero-Backend Static Console', files: 'jp/board.py → dashboard/index.html', desc: 'Every write recompiles a single self-contained HTML + JSON snapshot. Serve locally with python3 -m http.server 8765 — zero frontend build step.' },
+    },
+    steps: [
+      { n: '01', t: 'Perceive', cmd: './jp-cli mail --days 2\n./jp-cli inbox --platforms maimai,liepin,boss,linkedin', d: 'Sweep dual email inboxes and web portals, filtering noise and stopping immediately on any login or CAPTCHA wall.' },
+      { n: '02', t: 'Score & Dedup', cmd: './jp-cli check "Acme Labs"\n./jp-cli score --company "Acme Labs" --role "..." --city Remote --pay 30k-45k', d: 'Check SQLite for prior applications and compute a deterministic S/A/B/C/D score against persona/character.json.' },
+      { n: '03', t: 'Read & Draft', cmd: './jp-cli web-read maimai "Recruiter Name"', d: 'Fetch the full JD and thread context, then draft an equal, concise engineer-to-engineer reply grounded in persona/facts.md.' },
+      { n: '04', t: 'Act & Verify', cmd: './jp-cli web-reply maimai "Recruiter Name" --slug acme --msg "..."', d: 'Acquire state/lock.json, send via browser runtime, verify the message appeared in the DOM, save a PNG screenshot, and release the lock.' },
+      { n: '05', t: 'Log & Project', cmd: './jp-cli log-reply --company "Acme Labs" --role "..." --msg "..." --evidence state/evidence/...\n./jp-cli pulse --status RUNNING --note "..."', d: 'Atomically upsert jp.db, append events and reply-log.md, and recompile dashboard/index.html.' },
+    ],
+    eco: [
+      { title: 'iphone-mirror-use (MIT)', body: 'Fast, non-intrusive background macOS iPhone Mirroring automation for AI agents. Powers the optional mobile fallback driver in jp/drivers/im.py.', link: 'https://github.com/LeiZiKang/iphone-mirror-use', linkText: 'github.com/LeiZiKang/iphone-mirror-use →' },
+      { title: 'MeetingRecorder Pro', body: 'Distraction-free macOS dual-track screen & meeting recorder with meetingrecorder-cli. Powers jp/drivers/meeting.py to export interview audio for AI review.', link: 'https://github.com/LeiZiKang/job-partner-kit/blob/main/jp/drivers/meeting.py', linkText: 'Inspect meeting.py bridge →' },
+      { title: 'agent-memory (MIT)', body: 'Shared plain-file project memory across Claude Code, Codex, and Antigravity sessions so your agent never loses context between runs.', link: 'https://github.com/LeiZiKang/agent-memory', linkText: 'github.com/LeiZiKang/agent-memory →' },
+    ]
+  },
+  zh: {
+    toggle: 'EN',
+    heroTitle: '用最小五层骨架，搭建你的自动化求职 Agent Flow。',
+    heroDesc: '零第三方依赖的开源 Python CLI 架构蓝图：人设配置与代码彻底解耦、确定性 0–100 打分、三表 SQLite 单一事实源、带互斥锁与截图存证的多渠道驱动、以及零后端静态本地看板。',
+    ctaGithub: '前往 GitHub 仓库',
+    ctaStart: '快速开始',
+    archHeading: '1. 五层最小运行架构',
+    archSub: '点击任意分层，查看对应文件、接口契约与解耦原则。',
+    loopHeading: '2. 单次运行的 5 步闭环',
+    loopSub: '无需常驻后端服务——每次巡检都是幂等、可审计的状态迁移。',
+    ecoHeading: '3. 配套开源工具与生态',
+    ecoSub: '用统一 CLI 编排专精本地工具，而不是把一切硬塞进 Prompt。',
+    qsHeading: '4. 快速开始（零 pip 依赖）',
+    qsSub: '仅依赖 Python 3.10+ 标准库，自带虚构示例数据，10 秒跑通本地看板。',
+    cadenceHeading: '5. 更新活跃度与发布记录',
+    cadenceSub: '由 scripts/update-changelog-chart.mjs 直接从 git log 与 CHANGELOG.md 生成。',
+    layers: {
+      L1: { badge: 'L1', color: '#34d399', name: '编排与策略层 · Agent + Persona', files: 'AGENTS.example.md · persona/character.json · blocklist.json', desc: '偏好、红线、履历事实与话术全部放在纯 JSON/Markdown 中。换个人或换赛道只需替换 persona/，一行 Python 都不用改。' },
+      L2: { badge: 'L2', color: '#5b9bff', name: '统一命令总线 · CLI Control Plane', files: 'jp-cli → jp/cli.py', desc: '15 个 JSON 优先的原子子命令（init/demo/mail/inbox/check/score/add/stage/web-read/web-reply/log-reply/lock/pulse/board），杜绝 Agent 临时拼脚本。' },
+      L3: { badge: 'L3', color: '#fbbf24', name: '确定性打分 + SQLite 单一事实源', files: 'jp/scorer.py · jp/db.py · state/jp.db · state/lock.json', desc: '纯规则 0–100（S/A/B/C/D）打分消除 LLM 漂移；三张 SQLite WAL 表（applications / interviews / events）提供秒级查重与审计流水。' },
+      L4: { badge: 'L4', color: '#a78bfa', name: '可插拔多渠道驱动层', files: 'jp/drivers/{web,mail,meeting,im}.py · jp/web/*.mjs', desc: 'Web-First 浏览器桥接（stdin 注入 ARGS + JP_RESULT 回传）、双邮箱分类、MeetingRecorder Pro 面试录音导出、以及 iphone-mirror-use 移动端兜底。' },
+      L5: { badge: 'L5', color: '#f472b6', name: '零后端静态本地控制台', files: 'jp/board.py → dashboard/index.html', desc: '每次写操作自动重编译单文件 HTML + JSON 快照，直接用 python3 -m http.server 8765 浏览，零前端构建依赖。' },
+    },
+    steps: [
+      { n: '01', t: '多源感知', cmd: './jp-cli mail --days 2\n./jp-cli inbox --platforms maimai,liepin,boss,linkedin', d: '巡检双邮箱与网页收件箱，过滤噪音；遇到登录墙或验证码立刻返回 blocked: true 停手。' },
+      { n: '02', t: '去重与打分', cmd: './jp-cli check "Acme Labs"\n./jp-cli score --company "Acme Labs" --role "..." --city Remote --pay 30k-45k', d: '查询 SQLite 历史投递防重，并基于 persona/character.json 计算确定性 S/A/B/C/D 评分。' },
+      { n: '03', t: '读详情与拟稿', cmd: './jp-cli web-read maimai "联系人"', d: '读取完整 JD 与聊天上下文，结合 persona/facts.md 生成平等、简洁的工程师回复。' },
+      { n: '04', t: '加锁执行存证', cmd: './jp-cli web-reply maimai "联系人" --slug acme --msg "..."', d: '自动写 state/lock.json 防撞车，执行发送后做 DOM 二次确认并保存 PNG 截图，finally 自动解锁。' },
+      { n: '05', t: '原子落库投影', cmd: './jp-cli log-reply --company "Acme Labs" --role "..." --msg "..." --evidence state/evidence/...\n./jp-cli pulse --status RUNNING --note "..."', d: '一条命令原子完成：写 jp.db、记 events 审计流水、追加 reply-log.md、并重编译本地看板。' },
+    ],
+    eco: [
+      { title: 'iphone-mirror-use (MIT)', body: '非侵入式 macOS 后台 iPhone 镜像自动化工具（不抢焦点、不动鼠标），驱动 jp/drivers/im.py 作为网页受限时的移动端兜底。', link: 'https://github.com/LeiZiKang/iphone-mirror-use', linkText: 'github.com/LeiZiKang/iphone-mirror-use →' },
+      { title: 'MeetingRecorder Pro', body: '无打扰 macOS 双轨屏幕与会议录音软件，内置 meetingrecorder-cli，驱动 jp/drivers/meeting.py 导出面试音频供 AI 复盘。', link: 'https://github.com/LeiZiKang/job-partner-kit/blob/main/jp/drivers/meeting.py', linkText: '查看 meeting.py 桥接源码 →' },
+      { title: 'agent-memory (MIT)', body: '跨 Claude Code / Codex / Antigravity 的纯文本项目记忆规范，让多会话求职 Agent 始终保持上下文连续。', link: 'https://github.com/LeiZiKang/agent-memory', linkText: 'github.com/LeiZiKang/agent-memory →' },
+    ]
+  }
+};
+
+function render() {
+  const c = COPY[lang];
+  document.getElementById('langToggle').textContent = c.toggle;
+  ['heroTitle','heroDesc','ctaGithub','ctaStart','archHeading','archSub','loopHeading','loopSub','ecoHeading','ecoSub','qsHeading','qsSub','cadenceHeading','cadenceSub'].forEach(id => {
+    document.getElementById(id).textContent = c[id];
+  });
+
+  document.getElementById('layerList').innerHTML = Object.keys(c.layers).map(k => {
+    const l = c.layers[k];
+    return `
+      <button class="layer-btn ${k === activeLayer ? 'active' : ''}" onclick="selectLayer('${k}')">
+        <div class="layer-top">
+          <strong style="font-size:14px;">${l.name}</strong>
+          <span class="pill" style="background:${l.color}22;color:${l.color};">${l.badge}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;font-family:ui-monospace,monospace;">${l.files}</div>
+      </button>
+    `;
+  }).join('');
+
+  const cur = c.layers[activeLayer];
+  document.getElementById('layerDetail').innerHTML = `
+    <span class="pill" style="background:${cur.color}22;color:${cur.color};">${cur.badge}</span>
+    <h3 style="font-size:16px;margin:10px 0 6px;">${cur.name}</h3>
+    <div style="font-size:12px;font-family:ui-monospace,monospace;color:var(--accent);margin-bottom:10px;">${cur.files}</div>
+    <p style="font-size:13.5px;color:var(--muted);line-height:1.7;">${cur.desc}</p>
+  `;
+
+  document.getElementById('loopBar').innerHTML = c.steps.map((s, i) => `
+    <button class="step-btn ${i === activeStep ? 'active' : ''}" onclick="selectStep(${i})">
+      <div style="font-family:ui-monospace,monospace;opacity:.8;font-size:11px;">STEP ${s.n}</div>
+      <div style="margin-top:2px;">${s.t}</div>
+    </button>
+  `).join('');
+
+  const st = c.steps[activeStep];
+  document.getElementById('loopDetail').innerHTML = `
+    <div style="font-size:14px;font-weight:650;margin-bottom:6px;">STEP ${st.n} · ${st.t}</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">${st.d}</p>
+    <pre class="code-box" style="margin:0;">${st.cmd}</pre>
+  `;
+
+  document.getElementById('ecoCards').innerHTML = c.eco.map(e => `
+    <div class="card">
+      <h3>${e.title}</h3>
+      <p style="margin-bottom:10px;">${e.body}</p>
+      <a href="${e.link}" target="_blank" style="font-size:12px;font-weight:600;">${e.linkText}</a>
+    </div>
+  `).join('');
+}
+
+function toggleLang() { lang = lang === 'en' ? 'zh' : 'en'; render(); }
+function selectLayer(k) { activeLayer = k; render(); }
+function selectStep(i) { activeStep = i; render(); }
+function copyQuickStart() {
+  navigator.clipboard?.writeText(document.getElementById('qsCode').textContent);
+  const b = document.getElementById('copyBtn');
+  b.textContent = lang === 'en' ? 'Copied' : '已复制';
+  setTimeout(() => b.textContent = lang === 'en' ? 'Copy' : '复制', 1400);
+}
+
+fetch('./changelog-activity.json')
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (!data || !Array.isArray(data.buckets)) return;
+    const max = Math.max(1, ...data.buckets.map(b => b.commits || 0));
+    document.getElementById('cadenceChart').innerHTML = data.buckets.map(b => {
+      const h = Math.max(6, Math.round(((b.commits || 0) / max) * 72));
+      return `<div class="cadence-col" title="${b.label}: ${b.commits} commits"><div class="cadence-bar" style="height:${h}px;opacity:${b.commits ? 1 : 0.2}"></div><div class="cadence-lbl">${b.label.slice(-5)}</div></div>`;
+    }).join('');
+    if (Array.isArray(data.releases) && data.releases.length) {
+      document.getElementById('releaseNotes').innerHTML = data.releases.slice(0, 5).map(rel =>
+        `<div style="margin-bottom:6px;"><strong style="color:var(--text);">v${rel.version}</strong> (${rel.date}) — ${rel.summary || ''}</div>`
+      ).join('');
+    }
+  }).catch(() => {});
+
+render();
+</script>
+</body>
+</html>

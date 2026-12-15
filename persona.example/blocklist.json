@@ -1,0 +1,19 @@
+{
+  "_note": "Example blocklist. Copy persona.example/ to persona/ via `./jp-cli init` and customize for your own search.",
+  "never_companies": [
+    {
+      "name": "Example Body-Shop Agency",
+      "reason": "Third-party staff augmentation / body-shop outsourcing",
+      "keywords": ["Example Body-Shop", "劳务派遣", "人力资源外包"]
+    }
+  ],
+  "never_conditions": [
+    "996",
+    "大小周",
+    "bring your own laptop",
+    "pay-to-refer",
+    "付费内推",
+    "培训机构"
+  ],
+  "min_salary_upper_k": 18
+}

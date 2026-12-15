@@ -1,0 +1,22 @@
+# Local private job-search state (never commit personal data)
+persona/
+state/
+dashboard/
+resumes/
+coach/
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+
+# Local agent memory & private notes
+.agent-memory/
+idea.md
+ROADMAP*
+PLAN*
+notes/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store

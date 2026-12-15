@@ -1,0 +1,53 @@
+{
+  "version": "1.0-example",
+  "owner": "Alex Chen",
+  "mode": "safe_harbor_character_first",
+  "weekly_interview_cap": 3,
+  "daily_precision_apply_cap": 15,
+  "top_priority_cities": [
+    "remote", "work from home", "wfh", "远程", "居家办公",
+    "san francisco", "singapore", "shanghai", "上海"
+  ],
+  "preferred_cities": [
+    "seattle", "new york", "hangzhou", "suzhou", "杭州", "苏州"
+  ],
+  "conditional_cities": [
+    "tokyo", "london", "shenzhen", "深圳"
+  ],
+  "avoid_cities": [
+    "relocate required", "onsite only", "海外驻地"
+  ],
+  "salary_floor_k": 18,
+  "salary_comfortable_k": 24,
+  "salary_high_k": 35,
+  "salary_target_range_k": [24, 35],
+  "s_tier_signals": [
+    "swift", "swiftui", "macos", "apple", "ios",
+    "ai coding", "developer tools", "productivity", "audio", "desktop"
+  ],
+  "a_tier_signals": [
+    "ai agent", "product engineer", "solutions engineer", "integration engineer",
+    "sdk", "typescript", "next.js", "react", "full-stack", "fullstack", "to c"
+  ],
+  "b_tier_signals": [
+    "frontend", "node.js", "electron", "cloud", "wlb", "hybrid", "双休", "弹性"
+  ],
+  "safe_harbor_signals": [
+    "public company", "listed", "mnc", "fortune 500", "500+",
+    "hybrid", "remote", "wlb", "work-life balance", "no overtime", "外企", "已上市", "周末双休"
+  ],
+  "startup_caution_signals": [
+    "stealth", "0-20 people", "pre-seed", "未融资", "初创"
+  ],
+  "startup_caution_exemptions": [
+    "remote", "hybrid", "public", "listed", "mnc", "wlb", "外企", "已上市"
+  ],
+  "trap_signals": [
+    "on-site client delivery", "legacy maintenance only", "驻场交付"
+  ],
+  "hard_reject_title_or_jd": [
+    "996", "unpaid", "single day off", "大小周", "单休", "狼性", "末位淘汰",
+    "flutter", "java backend", "spring boot", "php", "embedded", "fpga",
+    "qa engineer", "devops", "sre", "dba", "intern", "实习", "应届"
+  ]
+}
