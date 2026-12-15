@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Job Partner Kit — Open-source 5-layer blueprint for automated job-search Agent Flows">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090c12"/>
+      <stop offset="100%" stop-color="#141c2c"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#5b9bff"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="26" fill="#101624" stroke="#243047" stroke-width="2"/>
+  <rect x="96" y="96" width="1008" height="5" rx="2.5" fill="url(#bar)"/>
+
+  <text x="96" y="162" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700">OPEN SOURCE · MIT LICENSE · ZERO PIP DEPS</text>
+  <text x="96" y="232" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">Job Partner Kit</text>
+  <text x="96" y="286" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="26">Build your own automated job-search Agent Flow</text>
+
+  <!-- 5 Layer Pills -->
+  <g font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif">
+    <rect x="96" y="340" width="186" height="126" rx="14" fill="#162033" stroke="#2b3a55" stroke-width="1.5"/>
+    <text x="116" y="376" fill="#34d399" font-size="16" font-weight="700">L1 · Persona</text>
+    <text x="116" y="408" fill="#e2e8f0" font-size="15">character.json</text>
+    <text x="116" y="434" fill="#94a3b8" font-size="14">Decoupled rules</text>
+
+    <rect x="302" y="340" width="186" height="126" rx="14" fill="#162033" stroke="#2b3a55" stroke-width="1.5"/>
+    <text x="322" y="376" fill="#5b9bff" font-size="16" font-weight="700">L2 · CLI Bus</text>
+    <text x="322" y="408" fill="#e2e8f0" font-size="15">./jp-cli (JSON)</text>
+    <text x="322" y="434" fill="#94a3b8" font-size="14">15 subcommands</text>
+
+    <rect x="508" y="340" width="186" height="126" rx="14" fill="#162033" stroke="#2b3a55" stroke-width="1.5"/>
+    <text x="528" y="376" fill="#fbbf24" font-size="16" font-weight="700">L3 · Kernel</text>
+    <text x="528" y="408" fill="#e2e8f0" font-size="15">0-100 Scorer</text>
+    <text x="528" y="434" fill="#94a3b8" font-size="14">SQLite WAL SSOT</text>
+
+    <rect x="714" y="340" width="186" height="126" rx="14" fill="#162033" stroke="#2b3a55" stroke-width="1.5"/>
+    <text x="734" y="376" fill="#a78bfa" font-size="16" font-weight="700">L4 · Drivers</text>
+    <text x="734" y="408" fill="#e2e8f0" font-size="15">Web · Mail · Audio</text>
+    <text x="734" y="434" fill="#94a3b8" font-size="14">DOM + PNG proof</text>
+
+    <rect x="920" y="340" width="184" height="126" rx="14" fill="#162033" stroke="#2b3a55" stroke-width="1.5"/>
+    <text x="940" y="376" fill="#f472b6" font-size="16" font-weight="700">L5 · Console</text>
+    <text x="940" y="408" fill="#e2e8f0" font-size="15">Static HTML</text>
+    <text x="940" y="434" fill="#94a3b8" font-size="14">Zero backend</text>
+  </g>
+
+  <text x="96" y="534" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">leizikang.github.io/job-partner-kit · github.com/LeiZiKang/job-partner-kit</text>
+</svg>

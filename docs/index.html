@@ -4,7 +4,103 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Job Partner Kit — Build Your Own Automated Job-Search Agent Flow</title>
-  <meta name="description" content="Open-source 5-layer blueprint and zero-dependency Python CLI skeleton for building an automated job-search agent flow." />
+  <meta name="description" content="Open-source 5-layer blueprint and zero-dependency Python CLI skeleton for building an automated job-search Agent Flow with deterministic scoring, SQLite WAL SSOT, mutex-locked browser drivers, and a zero-backend local console." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://leizikang.github.io/job-partner-kit/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://leizikang.github.io/job-partner-kit/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs-full.txt" href="https://leizikang.github.io/job-partner-kit/llms-full.txt" />
+
+  <!-- OpenGraph / Google / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Job Partner Kit" />
+  <meta property="og:title" content="Job Partner Kit — Build Your Own Automated Job-Search Agent Flow" />
+  <meta property="og:description" content="Open-source 5-layer blueprint and zero-dependency Python CLI skeleton: decoupled persona rules, deterministic 0–100 scoring, 3-table SQLite SSOT, mutex-locked multi-channel drivers, and a zero-backend local console." />
+  <meta property="og:url" content="https://leizikang.github.io/job-partner-kit/" />
+  <meta property="og:image" content="https://leizikang.github.io/job-partner-kit/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Job Partner Kit — Automated Job-Search Agent Flow Blueprint" />
+  <meta name="twitter:description" content="Zero-dependency Python CLI skeleton for Claude Code, Codex, and Gemini agents: deterministic scoring, SQLite SSOT, DOM+PNG verified replies." />
+  <meta name="twitter:image" content="https://leizikang.github.io/job-partner-kit/og.png" />
+
+  <!-- Structured Data (ASO + GSO: SoftwareApplication + HowTo + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Job Partner Kit",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows (Python 3.10+)",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://leizikang.github.io/job-partner-kit/",
+        "codeRepository": "https://github.com/LeiZiKang/job-partner-kit",
+        "description": "Open-source 5-layer blueprint and zero-dependency Python CLI skeleton for building your own automated job-search Agent Flow with deterministic scoring, SQLite WAL SSOT, and mutex-locked multi-channel drivers.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Levi",
+          "url": "https://github.com/LeiZiKang"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to run Job Partner Kit locally in 4 commands",
+        "description": "Clone the zero-dependency Python skeleton, initialize your local persona, seed sample data, and launch the static console.",
+        "step": [
+          { "@type": "HowToStep", "name": "Clone repository", "text": "git clone https://github.com/LeiZiKang/job-partner-kit.git && cd job-partner-kit" },
+          { "@type": "HowToStep", "name": "Initialize persona", "text": "Run ./jp-cli init to copy persona.example/ into gitignored persona/." },
+          { "@type": "HowToStep", "name": "Seed demo data and compile board", "text": "Run ./jp-cli demo to populate state/jp.db and generate dashboard/index.html." },
+          { "@type": "HowToStep", "name": "Open local console", "text": "Run python3 -m http.server 8765 --bind 127.0.0.1 -d dashboard and open http://127.0.0.1:8765/." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Job Partner Kit require paid APIs or third-party pip packages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The core CLI, deterministic scorer, SQLite WAL database, and static HTML console run exclusively on the Python 3.10+ standard library."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI coding agents can drive Job Partner Kit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any agent that can run shell commands—including Antigravity (Gemini), Claude Code, and Codex. Copy AGENTS.example.md to AGENTS.md, CLAUDE.md, or GEMINI.md to wire the control plane."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it store passwords or bypass CAPTCHAs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Job Partner Kit never stores passwords or cookies and never bypasses CAPTCHAs or anti-bot walls. Browser scripts detect verification walls and immediately return blocked: true for human takeover."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does post-interview AI audio review work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "jp/drivers/meeting.py bridges MeetingRecorder Pro (https://meetingrecorder.levicraft.app) via meetingrecorder-cli to export mixed dual-track audio under 95MB for native AI listening and structured debriefs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #0b0e14; --surface: #131823; --surface-2: #1a2130; --border: #263147;
@@ -146,6 +242,13 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d dashboard</pre>
     </div>
   </section>
 
+  <!-- FAQ (Matches FAQPage JSON-LD for Google & AI Search) -->
+  <section class="section" id="faq">
+    <h2 id="faqHeading"></h2>
+    <div class="sub" id="faqSub"></div>
+    <div id="faqList" style="display:grid;gap:12px;"></div>
+  </section>
+
   <!-- Update Cadence & Changelog -->
   <section class="section">
     <h2 id="cadenceHeading"></h2>
@@ -155,7 +258,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d dashboard</pre>
   </section>
 
   <footer>
-    MIT License · Built by <a href="https://github.com/LeiZiKang" target="_blank">Levi</a> · Hosted on GitHub Pages
+    MIT License · Built by <a href="https://github.com/LeiZiKang" target="_blank">Levi</a> · Hosted on GitHub Pages ·
+    <a href="./llms.txt">llms.txt</a> · <a href="./llms-full.txt">llms-full.txt</a> · <a href="./sitemap.xml">sitemap.xml</a>
   </footer>
 </div>
 
@@ -179,7 +283,15 @@ const COPY = {
     ecoSub: 'Orchestrate specialized local tools instead of rebuilding everything inside prompts.',
     qsHeading: '4. Quick Start (Zero Pip Dependencies)',
     qsSub: 'Python 3.10+ standard library only. Works out of the box with fictional sample data.',
-    cadenceHeading: '5. Update Cadence & Releases',
+    faqHeading: '5. Frequently Asked Questions',
+    faqSub: 'Plain facts for developers and AI search agents.',
+    cadenceHeading: '6. Update Cadence & Releases',
+    faqs: [
+      { q: 'Does Job Partner Kit require paid APIs or third-party pip packages?', a: 'No. The core CLI, deterministic scorer, SQLite WAL database, and static HTML console run exclusively on the Python 3.10+ standard library.' },
+      { q: 'Which AI coding agents can drive Job Partner Kit?', a: 'Any agent that can run shell commands—including Antigravity (Gemini), Claude Code, and Codex. Copy AGENTS.example.md to AGENTS.md, CLAUDE.md, or GEMINI.md to wire the control plane.' },
+      { q: 'Does it store passwords or bypass CAPTCHAs?', a: 'No. It never stores passwords or cookies and never bypasses CAPTCHAs or anti-bot walls. Browser scripts detect verification walls and return blocked: true for human takeover.' },
+      { q: 'How does post-interview AI audio review work?', a: 'jp/drivers/meeting.py bridges MeetingRecorder Pro (meetingrecorder.levicraft.app) via meetingrecorder-cli to export mixed dual-track audio under 95MB for native AI listening and structured debriefs.' },
+    ],
     cadenceSub: 'Synced directly from git log and CHANGELOG.md via scripts/update-changelog-chart.mjs.',
     layers: {
       L1: { badge: 'L1', color: '#34d399', name: 'Agent + Persona Brain', files: 'AGENTS.example.md · persona/character.json · blocklist.json', desc: 'Strategy and tone live in plain JSON/Markdown. Swap the persona to adapt the entire framework to any role, city, or seniority without touching Python.' },
@@ -215,7 +327,15 @@ const COPY = {
     ecoSub: '用统一 CLI 编排专精本地工具，而不是把一切硬塞进 Prompt。',
     qsHeading: '4. 快速开始（零 pip 依赖）',
     qsSub: '仅依赖 Python 3.10+ 标准库，自带虚构示例数据，10 秒跑通本地看板。',
-    cadenceHeading: '5. 更新活跃度与发布记录',
+    faqHeading: '5. 常见问题（FAQ）',
+    faqSub: '面向开发者与 AI 搜索引擎的简明事实说明。',
+    cadenceHeading: '6. 更新活跃度与发布记录',
+    faqs: [
+      { q: '需要付费 API 或第三方 pip 依赖吗？', a: '不需要。核心 CLI、确定性打分器、SQLite WAL 数据库和静态本地看板完全基于 Python 3.10+ 标准库运行。' },
+      { q: '支持哪些 AI 编程 Agent 来驱动？', a: '任何能执行命令行工具的 Agent（包括 Antigravity / Gemini、Claude Code、Codex）。复制 AGENTS.example.md 为 AGENTS.md / CLAUDE.md / GEMINI.md 即可接入。' },
+      { q: '会保存账号密码或绕过验证码吗？', a: '不会。框架绝不存储密码或 Cookie，也不绕过任何登录墙或验证码；遇到验证墙立即返回 blocked: true 交由人工处理。' },
+      { q: '面试后 AI 音频复盘是怎么联动的？', a: 'jp/drivers/meeting.py 桥接 MeetingRecorder Pro（meetingrecorder.levicraft.app）的 meetingrecorder-cli，导出 95MB 以内的双轨混音供 AI 直接听音复盘。' },
+    ],
     cadenceSub: '由 scripts/update-changelog-chart.mjs 直接从 git log 与 CHANGELOG.md 生成。',
     layers: {
       L1: { badge: 'L1', color: '#34d399', name: '编排与策略层 · Agent + Persona', files: 'AGENTS.example.md · persona/character.json · blocklist.json', desc: '偏好、红线、履历事实与话术全部放在纯 JSON/Markdown 中。换个人或换赛道只需替换 persona/，一行 Python 都不用改。' },
@@ -242,9 +362,16 @@ const COPY = {
 function render() {
   const c = COPY[lang];
   document.getElementById('langToggle').textContent = c.toggle;
-  ['heroTitle','heroDesc','ctaGithub','ctaStart','archHeading','archSub','loopHeading','loopSub','ecoHeading','ecoSub','qsHeading','qsSub','cadenceHeading','cadenceSub'].forEach(id => {
+  ['heroTitle','heroDesc','ctaGithub','ctaStart','archHeading','archSub','loopHeading','loopSub','ecoHeading','ecoSub','qsHeading','qsSub','faqHeading','faqSub','cadenceHeading','cadenceSub'].forEach(id => {
     document.getElementById(id).textContent = c[id];
   });
+
+  document.getElementById('faqList').innerHTML = c.faqs.map(f => `
+    <div class="card">
+      <h3 style="margin-bottom:4px;">${f.q}</h3>
+      <p>${f.a}</p>
+    </div>
+  `).join('');
 
   document.getElementById('layerList').innerHTML = Object.keys(c.layers).map(k => {
     const l = c.layers[k];
