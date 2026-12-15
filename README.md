@@ -23,7 +23,7 @@ Most AI job-search scripts break down after a week: prompts drift, duplicate app
 
 | Core Engine (Standard Library Only) | Companion Ecosystem Tools |
 |---|---|
-| `jp-cli` JSON control plane + `jp/scorer.py` deterministic rules + `jp/db.py` 3-table SQLite SSOT + `jp/board.py` static console | Pair with [iphone-mirror-use](https://github.com/LeiZiKang/iphone-mirror-use) (background mobile fallback), [agent-memory](https://github.com/LeiZiKang/agent-memory) (cross-session memory), and **MeetingRecorder Pro** (`meetingrecorder-cli` for interview audio review) |
+| `jp-cli` JSON control plane + `jp/scorer.py` deterministic rules + `jp/db.py` 3-table SQLite SSOT + `jp/board.py` static console | Pair with [iphone-mirror-use](https://github.com/LeiZiKang/iphone-mirror-use) (background mobile fallback), [agent-memory](https://github.com/LeiZiKang/agent-memory) (cross-session memory), and [MeetingRecorder Pro](https://meetingrecorder.levicraft.app) (`meetingrecorder-cli` for interview audio review) |
 
 ## Architecture
 
@@ -43,7 +43,7 @@ This framework was built to orchestrate specialized local tools rather than rein
 | Tool | Role in the Flow | Link |
 |---|---|---|
 | **iphone-mirror-use** | Non-intrusive background macOS iPhone Mirroring automation for AI agents (powers `jp/drivers/im.py` when web portals hit mobile-only walls) | [github.com/LeiZiKang/iphone-mirror-use](https://github.com/LeiZiKang/iphone-mirror-use) (MIT) |
-| **MeetingRecorder Pro** | Distraction-free macOS dual-track screen & meeting recorder with `meetingrecorder-cli` (powers `jp/drivers/meeting.py` to export interview audio for AI post-mortems) | Local CLI bridge (`meetingrecorder-cli`) |
+| **MeetingRecorder Pro** | Distraction-free macOS dual-track screen & meeting recorder with `meetingrecorder-cli` (powers `jp/drivers/meeting.py` to export interview audio for AI post-mortems) | [meetingrecorder.levicraft.app](https://meetingrecorder.levicraft.app) |
 | **agent-memory** | Shared plain-file project memory across Claude Code, Codex, and Antigravity sessions | [github.com/LeiZiKang/agent-memory](https://github.com/LeiZiKang/agent-memory) (MIT) |
 | **Ego Browser (`ego-browser`)** | Browser runtime executing `jp/web/*.mjs` inside your existing logged-in session via `stdin` `ARGS` injection + `JP_RESULT` JSON stdout | Configurable via `JP_BROWSER_BIN` |
 

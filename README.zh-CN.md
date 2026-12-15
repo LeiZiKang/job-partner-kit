@@ -23,7 +23,7 @@
 
 | 核心引擎（纯 Python 标准库） | 配套生态工具 |
 |---|---|
-| `jp-cli` JSON 控制面 + `jp/scorer.py` 规则打分 + `jp/db.py` 三表 SQLite SSOT + `jp/board.py` 静态看板 | 可直接联动 [iphone-mirror-use](https://github.com/LeiZiKang/iphone-mirror-use)（后台手机镜像兜底）、[agent-memory](https://github.com/LeiZiKang/agent-memory)（跨会话共享记忆）与 **MeetingRecorder Pro**（`meetingrecorder-cli` 面试录音复盘） |
+| `jp-cli` JSON 控制面 + `jp/scorer.py` 规则打分 + `jp/db.py` 三表 SQLite SSOT + `jp/board.py` 静态看板 | 可直接联动 [iphone-mirror-use](https://github.com/LeiZiKang/iphone-mirror-use)（后台手机镜像兜底）、[agent-memory](https://github.com/LeiZiKang/agent-memory)（跨会话共享记忆）与 [MeetingRecorder Pro](https://meetingrecorder.levicraft.app)（`meetingrecorder-cli` 面试录音复盘） |
 
 ## 架构总览
 
@@ -43,7 +43,7 @@ flowchart LR
 | 工具 | 在整个 Flow 中的角色 | 链接 |
 |---|---|---|
 | **iphone-mirror-use** | 开源非侵入式 macOS iPhone Mirroring 后台自动化工具（驱动 `jp/drivers/im.py`，在网页端受限时作为移动端兜底） | [github.com/LeiZiKang/iphone-mirror-use](https://github.com/LeiZiKang/iphone-mirror-use) (MIT) |
-| **MeetingRecorder Pro** | macOS 双轨屏幕与会议录音软件，内置 `meetingrecorder-cli`（驱动 `jp/drivers/meeting.py`，一键导出面试音频供 AI 复盘） | 本地 CLI 桥接（`meetingrecorder-cli`） |
+| **MeetingRecorder Pro** | macOS 双轨屏幕与会议录音软件，内置 `meetingrecorder-cli`（驱动 `jp/drivers/meeting.py`，一键导出面试音频供 AI 复盘） | [meetingrecorder.levicraft.app](https://meetingrecorder.levicraft.app) |
 | **agent-memory** | 跨 Claude Code / Codex / Antigravity 的纯文本项目记忆规范 | [github.com/LeiZiKang/agent-memory](https://github.com/LeiZiKang/agent-memory) (MIT) |
 | **Ego Browser (`ego-browser`)** | 在复用本地登录态的浏览器中运行 `jp/web/*.mjs`，通过 `stdin` 注入 `ARGS`、`stdout` 回传 `JP_RESULT` JSON | 可通过 `JP_BROWSER_BIN` 配置 |
 
